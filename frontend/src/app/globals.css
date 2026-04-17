@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #003366;
+  --secondary: #2563EB;
+  --accent: #87CEEB;
+  --background: #F8FAFC;
+  --card: #FFFFFF;
+  --text: #1a1a1a;
+  --text-light: #6B7280;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #F8FAFC;
+  color: #1a1a1a;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-secondary text-white px-6 py-2.5 rounded-lg font-semibold text-sm
+           hover:bg-blue-700 active:scale-95 transition-all duration-200
+           shadow-md hover:shadow-lg inline-flex items-center gap-2;
+  }
+
+  .btn-outline {
+    @apply border-2 border-secondary text-secondary px-6 py-2.5 rounded-lg font-semibold text-sm
+           hover:bg-secondary hover:text-white transition-all duration-200 inline-flex items-center gap-2;
+  }
+
+  .btn-danger {
+    @apply bg-red-500 text-white px-4 py-2 rounded-lg font-semibold text-sm
+           hover:bg-red-600 transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-card rounded-xl shadow-card p-6 border border-gray-100;
+  }
+
+  .card-hover {
+    @apply card hover:shadow-card-hover transition-shadow duration-300 cursor-pointer;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-primary;
+  }
+
+  .section-subtitle {
+    @apply text-text-light text-lg mt-2;
+  }
+
+  .badge {
+    @apply inline-block px-3 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .badge-blue {
+    @apply badge bg-accent/30 text-secondary;
+  }
+
+  .badge-green {
+    @apply badge bg-green-100 text-green-700;
+  }
+
+  .badge-red {
+    @apply badge bg-red-100 text-red-600;
+  }
+
+  .form-label {
+    @apply block text-sm font-semibold text-text-dark mb-1.5;
+  }
+
+  .form-input {
+    @apply w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm
+           focus:outline-none focus:ring-2 focus:ring-secondary/30 focus:border-secondary
+           transition-all duration-200 bg-white;
+  }
+
+  .form-select {
+    @apply form-input appearance-none;
+  }
+
+  .section-padding {
+    @apply py-16 px-4;
+  }
+
+  .container-max {
+    @apply max-w-7xl mx-auto;
+  }
+
+  .gradient-hero {
+    background: linear-gradient(135deg, #003366 0%, #0a4f8a 50%, #2563EB 100%);
+  }
+
+  .page-top-padding {
+    @apply pt-20;
+  }
+}
